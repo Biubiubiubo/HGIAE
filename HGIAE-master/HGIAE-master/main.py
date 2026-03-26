@@ -2,15 +2,15 @@ import datetime
 import sys
 import warnings
 import numpy as np
-from hgiae.utils.feat_fusion import fusion
+from hgmae.utils.feat_fusion import fusion
 import torch
 from torch_geometric.nn.models import MetaPath2Vec
 
-from hgiae.models.edcoder import PreModel
-from hgiae.utils import (evaluate, evaluate_cluster, load_best_configs, load_data,
+from hgmae.models.edcoder import PreModel
+from hgmae.utils import (evaluate, evaluate_cluster, load_best_configs, load_data,
                          metapath2vec_train, preprocess_features,
                          set_random_seed)
-from hgiae.utils.params import build_args
+from hgmae.utils.params import build_args
 
 warnings.filterwarnings('ignore')
 
@@ -113,7 +113,7 @@ def main(args):
     )
 
     embeds_store = embeds.detach().cpu().numpy()
-    embeds_part01 = torch.load('data/dblp/low_features.pt').detach().numpy()
+    embeds_part01 = torch.load('data/dblp/low_features.pt')
     embeds_part01 = project_part02(torch.tensor(embeds_part01).to(torch.float32)).detach().cpu().numpy()
     embeds = fusion(embeds_store, embeds_part01, rate=None, C=None, store=False).to(device='cuda:0')
     # embeds = torch.from_numpy(embeds_store).to(device='cuda:0')

@@ -146,10 +146,7 @@ def load_dblp(ratio, type_num):
     metagraph = th.sparse_coo_tensor(indices=data['indices'], values=data['values'].to(dtype=th.float),
                                       size=th.Size([4057, 4057]))
 
-    feat_a = th.load(path + 'rphgnn_target')[1][:, 1, :]
-    feat_a = th.tensor(feat_a.detach().cpu().numpy())
-    feat_a = th.tensor(feat_a).to(dtype=th.float32)
-
+    feat_a = th.load(path + 'feat_a.pt')
     return [nei_p], [feat_a, feat_p], [metagraph], pos, label, train, val, test
 
 
